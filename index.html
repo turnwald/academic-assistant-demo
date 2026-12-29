@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <!-- No remote content: scripts, workers, model files and WASM come from this origin only.
+         connect-src 'self' also means chat input can never be sent to another host. -->
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'none'; script-src 'self' 'wasm-unsafe-eval'; style-src 'self'; img-src 'self' data:; connect-src 'self'; worker-src 'self'; base-uri 'none'; form-action 'none'"
+    />
+    <meta name="robots" content="noindex, nofollow" />
+    <title>Student test · AI Engineering admissions FAQ</title>
+    <script type="module" crossorigin src="./assets/prototype-C9Mby7F4.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/prototype-DcHR4naE.css">
+  </head>
+  <body>
+    <a class="skip" href="#message">Skip to message box</a>
+
+    <!-- M6.4b experiment. No topic navigation: every message is answered on its own. -->
+    <div class="app" id="app" data-nav="closed" data-panel="open">
+      <header class="topbar">
+        <div class="brand">
+          <h1>Admissions assistant</h1>
+          <span class="programme" id="programme"></span>
+          <span class="badge">Experiment · not released</span>
+        </div>
+        <div class="actions">
+          <button type="button" class="ghost-btn" id="panel-toggle" aria-controls="context" aria-expanded="false" aria-label="Sources">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4h8l4 4v12H7zM15 4v4h4M10 12h6M10 16h6" /></svg>
+            <span>Sources</span>
+            <span class="count" id="source-count" hidden></span>
+          </button>
+        </div>
+      </header>
+      <p id="notice" class="notice" role="note"></p>
+
+      <main class="chat">
+        <div id="log" class="log" role="log" aria-live="polite" aria-relevant="additions" tabindex="0" aria-label="Conversation"></div>
+        <p id="simple-mode" class="simple-mode" role="status" hidden></p>
+        <form id="composer" class="composer" autocomplete="off">
+          <label for="message" class="sr-only">Your message</label>
+          <textarea id="message" name="message" rows="1" maxlength="500" enterkeyhint="send" placeholder="Ask or describe your situation…" required></textarea>
+          <button type="submit" id="send" class="send" aria-label="Send">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7" /></svg>
+          </button>
+        </form>
+        <p id="privacy" class="privacy"></p>
+      </main>
+
+      <aside id="context" class="context" aria-label="Sources and notes" tabindex="-1">
+        <div class="context-head">
+          <h2>Sources and notes</h2>
+          <button type="button" class="icon-btn" id="panel-close" aria-label="Close sources">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" /></svg>
+          </button>
+        </div>
+        <div id="context-body" class="context-body"></div>
+      </aside>
+
+    </div>
+
+    <noscript><p class="notice">This demo needs JavaScript. Nothing is sent to any server.</p></noscript>
+  </body>
+</html>
